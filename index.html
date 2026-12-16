@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viva | عقارات فاخرة</title>
+<meta name="description" content="Viva - قصور وفلل عصرية في الرياض وجدة وحطين">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* ===== ألوان الهوية (عدّلها هنا لتطابق اللوجو) ===== */
+:root{--gold:#C9A227;--gold-d:#A8841A;--ink:#1B1B1B;--ink2:#2A2A2A;--sand:#F6F3EE;--sand2:#EFEAE1}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--sand);color:var(--ink)}
+.btn-gold{background:var(--gold);color:#fff;font-weight:700;transition:.2s}
+.btn-gold:hover{background:var(--gold-d)}
+.btn-out{border:1.5px solid var(--gold);color:var(--gold-d);font-weight:700;transition:.2s}
+.btn-out:hover{background:var(--gold);color:#fff}
+.hero{background:linear-gradient(90deg,rgba(27,27,27,.25),rgba(27,27,27,.85)),url('images/hero.jpg') center/cover,linear-gradient(135deg,#3b3a36,#1B1B1B)}
+.ph{background:linear-gradient(135deg,#d9d2c3,#b9ad94);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card{background:#fff;border:1px solid #ece6da;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.05);transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.1)}
+.frame{border:1px solid rgba(201,162,39,.45);outline:1px solid rgba(201,162,39,.2);outline-offset:-10px}
+.field{background:#fff;border:1px solid #e4ddcc;border-radius:10px;padding:.7rem .9rem;width:100%;outline:none}
+.field:focus{border-color:var(--gold)}
+.tab{padding:.6rem 1rem;font-weight:700;color:#777;border-bottom:3px solid transparent}
+.tab.on{color:var(--gold-d);border-color:var(--gold)}
+.dark .field{background:var(--ink2);border-color:#3a3a3a;color:#fff}
+</style>
+</head>
+<body>
+
+<!-- الهيدر -->
+<header class="sticky top-0 z-50" style="background:var(--ink);border-bottom:1px solid var(--gold)">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2 text-white font-extrabold text-lg">
+      <img src="logo.png" alt="Viva" class="h-10 w-auto" onerror="this.style.display='none'">
+      <span>Viva</span>
+    </a>
+    <nav class="hidden md:flex gap-6 text-sm text-white/90">
+      <a href="#home" class="hover:text-[color:var(--gold)]">الرئيسية</a>
+      <a href="#properties" class="hover:text-[color:var(--gold)]">عقاراتنا</a>
+      <a href="#services" class="hover:text-[color:var(--gold)]">خدماتنا</a>
+      <a href="#stats" class="hover:text-[color:var(--gold)]">عن الشركة</a>
+      <a href="#contact" class="hover:text-[color:var(--gold)]">تواصل معنا</a>
+    </nav>
+    <a href="#contact" class="btn-gold rounded-lg px-4 py-2 text-sm">احجز معاينة</a>
+  </div>
+</header>
+
+<!-- البانر + البحث -->
+<section id="home" class="hero text-white pt-20 pb-40">
+  <div class="max-w-6xl mx-auto px-4">
+    <p class="text-sm mb-2" style="color:var(--gold)">الوجهة المثالية للعيش الفاخر</p>
+    <h1 class="text-3xl md:text-5xl font-extrabold leading-snug">اكتشف منزل أحلامك<br><span style="color:var(--gold)">بأرقى الأحياء</span></h1>
+    <p class="mt-4 max-w-md text-white/85">مجموعة حصرية من القصور والفلل العصرية المصممة لأعلى معايير الفخامة والرفاهية</p>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-4 -mt-28 relative z-10">
+  <div class="bg-white rounded-2xl shadow-xl p-5">
+    <div class="flex gap-2 border-b mb-4" id="tabs">
+      <button class="tab on" data-deal="buy">شراء</button>
+      <button class="tab" data-deal="rent">إيجار</button>
+      <button class="tab" data-deal="invest">استثمار</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+      <select id="fCity" class="field"><option value="">المدينة والحي</option><option>الرياض</option><option>جدة</option><option>حطين</option></select>
+      <select id="fType" class="field"><option value="">نوع العقار</option><option>فيلا</option><option>قصر</option><option>بنتهاوس</option></select>
+      <select id="fPrice" class="field"><option value="">النطاق السعري</option><option value="0-5000000">حتى 5 ملايين</option><option value="5000000-8000000">5 – 8 ملايين</option><option value="8000000-99999999">أكثر من 8 ملايين</option></select>
+      <button id="searchBtn" class="btn-gold rounded-lg py-3">ابحث عن عقار</button>
+    </div>
+  </div>
+</section>
+
+<!-- العقارات -->
+<section id="properties" class="max-w-6xl mx-auto px-4 pt-20 pb-16">
+  <h2 class="text-3xl font-extrabold text-center">أحدث العقارات المميزة</h2>
+  <p class="text-center text-gray-600 mt-2 mb-10">نخبة من الفلل والقصور الحصرية في أكثر الأحياء طلباً ورقياً</p>
+  <div id="grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+  <p id="empty" class="hidden text-center text-gray-500 py-10">لا توجد عقارات مطابقة لبحثك حالياً.</p>
+</section>
+
+<!-- الخدمات -->
+<section id="services" style="background:var(--sand2)" class="py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl font-extrabold text-center">خدماتنا العقارية</h2>
+    <p class="text-center text-gray-600 mt-2 mb-10">حلول متكاملة تضمن تجربة عقارية استثنائية</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="card p-6"><div class="text-3xl mb-2">🔑</div><h3 class="font-bold text-lg">بيع وشراء</h3><p class="text-gray-600 text-sm mt-1">تسهيل عمليات التملك والبيع بأعلى عوائد وأمان قانوني كامل</p></div>
+      <div class="card p-6"><div class="text-3xl mb-2">📈</div><h3 class="font-bold text-lg">استثمار عقاري</h3><p class="text-gray-600 text-sm mt-1">فرص استثمارية مدروسة لتحقيق نمو مستدام ورأس مال مستقر</p></div>
+      <div class="card p-6"><div class="text-3xl mb-2">🛡️</div><h3 class="font-bold text-lg">إدارة أملاك</h3><p class="text-gray-600 text-sm mt-1">إشراف وصيانة متكاملة لعقاراتك لضمان أعلى مستويات التشغيل</p></div>
+      <div class="card p-6"><div class="text-3xl mb-2">💬</div><h3 class="font-bold text-lg">استشارات</h3><p class="text-gray-600 text-sm mt-1">استشارات عقارية احترافية مدعومة بدراسات دقيقة لحركة السوق</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- الأرقام -->
+<section id="stats" class="text-white py-14" style="background:var(--ink)">
+  <div class="max-w-5xl mx-auto px-4 frame py-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+    <div><div class="text-4xl font-extrabold" style="color:var(--gold)">+240</div><div class="font-bold mt-1">مشروع</div><div class="text-white/60 text-sm">مشروع سكني وتجاري فاخر</div></div>
+    <div><div class="text-4xl font-extrabold" style="color:var(--gold)">+1,500</div><div class="font-bold mt-1">وحدة مباعة</div><div class="text-white/60 text-sm">وحدات فاخرة تم تسليمها لعملائنا</div></div>
+    <div><div class="text-4xl font-extrabold" style="color:var(--gold)">15</div><div class="font-bold mt-1">سنة خبرة</div><div class="text-white/60 text-sm">من التميز والريادة في السوق العقاري</div></div>
+  </div>
+</section>
+
+<!-- نموذج الاستشارة -->
+<section id="contact" class="max-w-5xl mx-auto px-4 py-16">
+  <div class="dark text-white rounded-2xl p-8 md:p-12 frame text-center" style="background:var(--ink)">
+    <h2 class="text-2xl md:text-3xl font-extrabold">هل تبحث عن عقارك المثالي؟<br>احصل على استشارة عقارية مجانية الآن</h2>
+    <p class="text-white/70 mt-3 mb-8">تواصل مع أحد مستشارينا لمساعدتك في اتخاذ القرار الاستثماري الأمثل</p>
+    <form id="form" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-right">
+      <input id="name" class="field" placeholder="الاسم الكامل" required>
+      <input id="phone" class="field" placeholder="رقم الهاتف" inputmode="tel" required>
+      <select id="prop" class="field md:col-span-2"><option value="">استشارة عامة (بدون عقار محدد)</option></select>
+      <textarea id="msg" class="field md:col-span-2" rows="2" placeholder="رسالتك (اختياري)"></textarea>
+      <button class="btn-gold rounded-lg py-3 md:col-span-2" type="submit">طلب استشارة عبر واتساب</button>
+    </form>
+  </div>
+</section>
+
+<!-- الفوتر -->
+<footer class="text-white/80 pt-12 pb-6" style="background:var(--ink);border-top:3px solid var(--gold)">
+  <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+    <div>
+      <div class="flex items-center gap-2 text-white font-extrabold text-lg mb-3"><img src="logo.png" alt="Viva" class="h-10 w-auto" onerror="this.style.display='none'"><span>Viva</span></div>
+      <p>شريكك العقاري الموثوق للعثور على أفخم القصور والفلل.</p>
+      <p class="mt-3">📞 <a href="tel:0903175147" dir="ltr">0903175147</a></p>
+      <p>📍 القضارف، محلية الفاو</p>
+    </div>
+    <div><h4 class="text-white font-bold mb-3">تصفح العقارات</h4><a class="block mb-1" href="#properties">فلل فاخرة</a><a class="block mb-1" href="#properties">قصور معاصرة</a><a class="block" href="#properties">بنتهاوس</a></div>
+    <div><h4 class="text-white font-bold mb-3">روابط سريعة</h4><a class="block mb-1" href="#stats">عن الشركة</a><a class="block mb-1" href="#services">خدماتنا</a><a class="block" href="#contact">اتصل بنا</a></div>
+    <div><h4 class="text-white font-bold mb-3">تواصل مباشر</h4>
+      <a href="https://wa.me/249903175147" target="_blank" rel="noopener" class="btn-gold rounded-lg px-4 py-2 inline-block">واتساب</a></div>
+  </div>
+  <p class="text-center text-xs text-white/50 mt-8 pt-4 border-t border-white/10">جميع الحقوق محفوظة © Viva 2026</p>
+</footer>
+
+<a href="https://wa.me/249903175147" target="_blank" rel="noopener" aria-label="واتساب" class="fixed bottom-5 left-5 z-50 w-14 h-14 rounded-full grid place-items-center text-2xl shadow-lg" style="background:#25D366;color:#fff">💬</a>
+
+<script>
+const WA = "249903175147"; // رقم الواتساب بصيغة دولية (السودان +249)
+const props = [
+  {id:1,name:"فيلا النخيل الفاخرة",city:"الرياض",type:"فيلا",price:4700000,beds:5,baths:5,area:650,deals:["buy","invest"],tag:"حصري",img:"images/1.jpg"},
+  {id:2,name:"قصر الأندلس المعاصر",city:"جدة",type:"قصر",price:12500000,beds:6,baths:7,area:920,deals:["buy","invest"],tag:"جديد",img:"images/2.jpg"},
+  {id:3,name:"بنتهاوس الأفق",city:"جدة",type:"بنتهاوس",price:4200000,beds:4,baths:4,area:450,deals:["buy","rent"],tag:"جديد",img:"images/3.jpg"},
+  {id:4,name:"فيلا الواحة الحديثة",city:"حطين",type:"فيلا",price:5900000,beds:4,baths:5,area:580,deals:["buy","rent","invest"],tag:"موصى به",img:"images/4.jpg"}
+];
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('ar-SA',{useGrouping:true}) + " ر.س";
+let deal = "buy";
+
+function render(){
+  const city=$("#fCity").value, type=$("#fType").value, pr=$("#fPrice").value;
+  let [min,max]=pr?pr.split("-").map(Number):[0,Infinity];
+  const list=props.filter(p=>p.deals.includes(deal)&&(!city||p.city===city)&&(!type||p.type===type)&&p.price>=min&&p.price<=max);
+  $("#grid").innerHTML=list.map(p=>`
+    <article class="card">
+      <div class="ph h-56 md:h-64">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+        <span class="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full" style="background:var(--gold);color:#fff">${p.tag}</span>
+      </div>
+      <div class="p-5">
+        <h3 class="font-bold text-lg">${p.name} - ${p.city}</h3>
+        <div class="font-extrabold text-xl my-1" style="color:var(--gold-d)">${fmt(p.price)}</div>
+        <div class="flex gap-4 text-sm text-gray-600 mb-4"><span>🛏 ${p.beds} غرف</span><span>🛁 ${p.baths} حمامات</span><span>📐 ${p.area} م²</span></div>
+        <button class="btn-out w-full rounded-lg py-2" onclick="book(${p.id})">احجز معاينة الآن</button>
+      </div>
+    </article>`).join("");
+  $("#empty").classList.toggle("hidden",list.length>0);
+}
+function book(id){
+  $("#prop").value=id;
+  $("#contact").scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>$("#name").focus({preventScroll:true}),600);
+}
+$("#prop").innerHTML+=props.map(p=>`<option value="${p.id}">${p.name} - ${p.city}</option>`).join("");
+document.querySelectorAll("#tabs .tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll("#tabs .tab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on"); deal=t.dataset.deal; render();
+});
+["#fCity","#fType","#fPrice"].forEach(s=>$(s).addEventListener("change",render));
+$("#searchBtn").onclick=()=>{render();$("#properties").scrollIntoView({behavior:"smooth"})};
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const p=props.find(x=>x.id==$("#prop").value);
+  let t=`مرحباً Viva، أنا ${$("#name").value}\nرقمي: ${$("#phone").value}\n`;
+  t+=p?`أرغب بحجز معاينة للعقار: ${p.name} - ${p.city} (${fmt(p.price)})`:`أرغب بالحصول على استشارة عقارية مجانية`;
+  if($("#msg").value) t+=`\nملاحظات: ${$("#msg").value}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,"_blank");
+});
+render();
+</script>
+</body>
+</html>
